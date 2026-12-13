@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../tailwind.config.js";
+@plugin "daisyui";
 
 @layer base {
     @font-face {
@@ -284,5 +285,60 @@
         background-color: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-radius: 8px;
+    }
+  .select2-container--default .select2-selection--multiple {
+        @apply bg-white/80 backdrop-blur-md border border-slate-300/80 rounded-xl min-h-[44px] px-2.5 py-1 shadow-sm transition-all duration-200;
+    }
+
+    /* Saat Focus / Dropdown Terbuka */
+    .select2-container--default.select2-container--focus .select2-selection--multiple,
+    .select2-container--default.select2-container--open .select2-selection--multiple {
+        @apply bg-white border-blue-600 ring-2 ring-blue-600/20 outline-none;
+    }
+
+    /* Saat Disabled */
+    .select2-container--default.select2-container--disabled .select2-selection--multiple {
+        @apply bg-slate-200/75 border-slate-300/70 cursor-not-allowed opacity-75;
+    }
+
+    /* Input Pencarian & Placeholder */
+    .select2-container--default .select2-search--inline .select2-search__field {
+        @apply text-slate-900 placeholder:text-slate-500 text-sm mt-1.5 font-sans;
+    }
+
+    /* Tag Item Terpilih (Badge Biru) */
+    .select2-container--default .select2-selection--multiple .select2-selection__choice {
+        @apply bg-blue-50 border border-blue-300 text-blue-900 rounded-lg px-2 py-0.5 mt-1 mr-1.5 text-xs font-semibold inline-flex items-center;
+    }
+
+    /* Tombol Hapus (x) pada Tag */
+    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+        @apply text-blue-600 hover:text-red-600 hover:bg-transparent border-r border-blue-200 mr-1.5 pr-1.5 font-bold transition-colors;
+    }
+
+    /* Dropdown Hasil Pencarian */
+    .select2-dropdown {
+        @apply bg-white/95 backdrop-blur-xl border border-slate-300 rounded-xl shadow-xl overflow-hidden mt-1 z-50;
+    }
+
+    /* Item Opsi di Dropdown */
+    .select2-container--default .select2-results__option {
+        @apply text-slate-800 text-sm px-3.5 py-2 border-b border-slate-100;
+    }
+
+    /* Opsi Saat Disorot / Hover */
+    .select2-container--default .select2-results__option--highlighted[aria-selected],
+    .select2-container--default .select2-results__option--highlighted[data-selected] {
+        @apply bg-blue-600 text-white;
+    }
+
+    /* Opsi yang Sudah Dipilih */
+    .select2-container--default .select2-results__option[aria-selected="true"] {
+        @apply bg-blue-50 text-blue-700 font-semibold;
+    }
+
+    /* Opsi Disabled (validcode === "0") */
+    .select2-container--default .select2-results__option[aria-disabled="true"] {
+        @apply text-slate-400 bg-slate-50 italic cursor-not-allowed;
     }
 }

@@ -7,7 +7,7 @@ let username = getCookieValue('decoded');
 sessionStorage.setItem('coder', username);
 
 
-console.log(API_URL)
+// console.log(API_URL)
 async function functionCari() {
     let keyword = document.getElementById('keyword').value;
     let tanggalawal = document.getElementById('tanggalawal').value;
@@ -25,7 +25,7 @@ async function functionCari() {
         }
     )
     cari = await cari.json();
-    console.log(cari)
+    // console.log(cari)
     const tableBody = document.getElementById('dataklaim');
     tableBody.innerHTML = '<tr><td colspan="8" class="text-center py-4">Loading...</td></tr>';
 
@@ -46,7 +46,7 @@ async function functionCari() {
     paginationtop.appendChild(span1);
     pagination.appendChild(span2);
     for (let x of cari.data){
-        console.log(x)
+        // console.log(x)
         let dataSep = '-'
         if (x.bridging_sep != null) {
             dataSep = x.bridging_sep.no_sep

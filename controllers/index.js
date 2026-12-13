@@ -110,7 +110,7 @@ module.exports = {
     inacbg_klaim_kirim: (req, res) => {
         let data = {
             title: "Dashboard | SIMRS",
-            hrefhead: ["https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css", "/asset/css/diagnosa.css", "/asset/css/idrg.css"],
+            hrefhead: ["https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css", "/asset/css/diagnosa.css", "/asset/css/idrg.css"],
             script: ["/asset/js/inacbg_klaim_kirim.js", "/asset/js/diagnosa.js", "/asset/js/idrg_klaim.js", "/asset/js/inacbg.js"]
         };
 
@@ -127,7 +127,7 @@ module.exports = {
     diagnosa: (req, res) => {
         let data = {
             title: "Dashboard | SIMRS",
-            hrefhead: ["https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css", "/asset/css/idrg.css"],
+            hrefhead: ["https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css", "/asset/css/idrg.css"],
             script: []
         };
 

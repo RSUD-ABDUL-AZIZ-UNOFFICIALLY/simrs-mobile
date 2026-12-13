@@ -1,6 +1,44 @@
+
+
 <header class="backdrop-blur-md bg-white/20 border-b border-white/20 shadow-lg sticky top-0 z-50">
-    <div class="max-w-8xl mx-8 px-4 py-4 flex items-center justify-between">
-        <h1 class="text-xl font-bold text-white drop-shadow-md">HI, <span class="" id="username">hh</span></h1>
-        <%- include('./navbar') %>
+    <!-- Container responsif: max-w-7xl, padding kiri-kanan, margin auto di tengah -->
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        
+        <!-- Judul / Logo -->
+        <div class="flex items-center gap-2">
+             <h1 class="text-xl font-bold text-slate-900 drop-shadow-sm">HI, <span class="text-blue-600" id="username">hh</span></h1>
+           
+        </div>
+
+        <!-- Container Navbar: Isi sisa ruang agar logo di kiri, menu di kanan -->
+        <div class="flex items-center justify-end flex-1 ml-4">
+            
+            <!-- TAMPILAN DESKTOP (Horizontal Menu) -->
+            <!-- Hidden di HP (default hidden), muncul di layar md (768px) ke atas -->
+            <div class="hidden md:flex gap-2">
+                <a href="/" class="px-5 py-2 rounded-full text-slate-700 font-medium bg-white/60 hover:bg-blue-100 hover:text-blue-700 transition-all shadow-sm border border-white/20">Dashboard</a>
+                <a href="/menu" class="px-5 py-2 rounded-full text-slate-700 font-medium bg-white/60 hover:bg-blue-100 hover:text-blue-700 transition-all shadow-sm border border-white/20">Menu</a>
+                <a href="/logout" class="px-5 py-2 rounded-full text-red-600 font-medium bg-white/60 hover:bg-red-100 hover:text-red-800 transition-all shadow-sm border border-white/20">Logout</a>
+            </div>
+
+            <!-- TAMPILAN MOBILE (Tombol Hamburger) -->
+            <!-- Muncul di HP (block), Hidden di layar md ke atas -->
+            <button id="mobile-menu-button" class="md:hidden p-2 text-slate-800 hover:bg-white/50 rounded-lg transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- TAMPILAN MOBILE (Menu Dropdown) -->
+    <!-- Hidden by default. JS akan menambah class 'block' untuk memunculkannya. -->
+    <!-- absolute top-full agar menu jatuh persis di bawah header -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-md absolute top-full left-0 w-full border-b border-white/20 shadow-xl">
+        <div class="flex flex-col p-4 gap-2">
+            <a href="/" class="w-full text-center px-4 py-3 rounded-xl text-slate-700 font-medium bg-white/60 hover:bg-blue-100 hover:text-blue-700 transition-all shadow-sm">Dashboard</a>
+            <a href="/menu" class="w-full text-center px-4 py-3 rounded-xl text-slate-700 font-medium bg-white/60 hover:bg-blue-100 hover:text-blue-700 transition-all shadow-sm">Menu</a>
+            <a href="/logout" class="w-full text-center px-4 py-3 rounded-xl text-red-600 font-medium bg-white/60 hover:bg-red-100 hover:text-red-800 transition-all shadow-sm">Logout</a>
+        </div>
     </div>
 </header>

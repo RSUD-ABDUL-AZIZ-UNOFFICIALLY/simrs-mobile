@@ -1,95 +1,120 @@
-<div class="max-w-7xl mx-auto px-4 py-8">
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
-        <!-- Header -->
-        <div class="bg-blue-600 px-6 py-4">
-            <h2 class="text-xl font-bold text-white">Kirim Data Klaim</h2>
-            <p class="text-blue-100 text-sm">Silahkan lengkapi data klaim di bawah ini.</p>
-        </div>
+<div class="space-y-6 md:space-y-8">
 
-        <form id="form_kirim_klaim" class="p-6">
+    <!-- Card 1: Form Kirim Data Klaim -->
+    <div class="bg-white/75 backdrop-blur-xl border border-white/70 rounded-2xl shadow-lg shadow-blue-950/10 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-slate-900 to-blue-950 px-6 py-5 border-b border-white/20 flex items-center gap-3.5">
+            <span class="w-1.5 h-9 bg-gradient-to-b from-blue-500 to-red-500 rounded-full flex-shrink-0"></span>
+            <div>
+                <h2 class="text-xl sm:text-2xl font-bold text-white">Kirim Data Klaim</h2>
+                <p class="text-blue-200/90 text-xs sm:text-sm mt-0.5">Silahkan lengkapi data klaim di bawah ini.</p>
+            </div>
+            <button type="button" onclick="window.history.back()"
+                    class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold border border-white/20 backdrop-blur-md shadow-sm transition-all duration-200 cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali
+            </button>
+        </div>
+        
+
+        <form id="form_kirim_klaim" class="p-6 md:p-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
                 <!-- Section 1: Data Identitas & Registrasi -->
                 <div class="space-y-4">
-                    <h3 class="font-bold text-gray-800 border-b pb-2 flex items-center">
-                        <span class="w-2 h-6 bg-blue-500 rounded mr-2"></span>
+                    <h3 class="font-bold text-slate-900 border-b border-slate-200/80 pb-2.5 flex items-center">
+                        <span class="w-1.5 h-5 bg-blue-600 rounded-full mr-2.5"></span>
                         Informasi Registrasi
                     </h3>
                     
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Nomor SEP</label>
-                            <input type="text" name="nomor_sep" id="nomor_sep" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border font-mono">
+                            <label for="nomor_sep" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nomor SEP</label>
+                            <input type="text" name="nomor_sep" id="nomor_sep" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 font-mono text-sm transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Nomor RM</label>
-                            <input type="text" name="nomor_rm" id="nomor_rm" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border font-mono">
+                            <label for="nomor_rm" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nomor RM</label>
+                            <input type="text" name="nomor_rm" id="nomor_rm" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 font-mono text-sm transition-all">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-gray-600">Nomor Kartu (JKN)</label>
-                        <input type="text" name="nomor_kartu" id="nomor_kartu" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                        <label for="nomor_kartu" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nomor Kartu (JKN)</label>
+                        <input type="text" name="nomor_kartu" id="nomor_kartu" value=""
+                               class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 font-mono text-sm transition-all">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-gray-600">Nama Pasien</label>
-                        <input type="text" name="nama_pasien" id="nama_pasien" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border uppercase">
+                        <label for="nama_pasien" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nama Pasien</label>
+                        <input type="text" name="nama_pasien" id="nama_pasien" value=""
+                               class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 uppercase text-sm transition-all">
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Tgl Lahir</label>
-                            <input type="date" name="tgl_lahir" id="tgl_lahir" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="tgl_lahir" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Tgl Lahir</label>
+                            <input type="date" name="tgl_lahir" id="tgl_lahir" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Gender</label>
-                            <select name="gender" id="gender" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="gender" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Gender</label>
+                            <select name="gender" id="gender"
+                                    class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                                 <option value="1" selected>Laki-laki</option>
-                                <option value="2" >Perempuan</option>
+                                <option value="2">Perempuan</option>
                             </select>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-4 border-t pt-4 mt-4">
+                    <div class="grid grid-cols-2 gap-4 border-t border-slate-200/80 pt-4 mt-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Tgl Masuk</label>
-                            <input type="date" name="tgl_masuk" id="tgl_masuk" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="tgl_masuk" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Tgl Masuk</label>
+                            <input type="date" name="tgl_masuk" id="tgl_masuk" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Tgl Pulang</label>
-                            <input type="date" name="tgl_pulang" id="tgl_pulang" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="tgl_pulang" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Tgl Pulang</label>
+                            <input type="date" name="tgl_pulang" id="tgl_pulang" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
-                        <div>
-                            <label class="block text-sm font-semibold text-gray-600">LOS</label>
-                            <input type="number" name="los" id="los" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                        <div class="col-span-2 sm:col-span-1">
+                            <label for="los" class="block text-xs font-bold uppercase tracking-wider text-slate-700">LOS (Hari)</label>
+                            <input type="number" name="los" id="los" value=""
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-gray-600">Nama Dokter</label>
-                        <input type="text" name="nama_dokter" id="nama_dokter" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                        <label for="nama_dokter" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Nama Dokter</label>
+                        <input type="text" name="nama_dokter" id="nama_dokter" value=""
+                               class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                     </div>
                 </div>
 
                 <!-- Section 2: Detail Perawatan -->
                 <div class="space-y-4">
-                    <h3 class="font-bold text-gray-800 border-b pb-2 flex items-center">
-                        <span class="w-2 h-6 bg-green-500 rounded mr-2"></span>
+                    <h3 class="font-bold text-slate-900 border-b border-slate-200/80 pb-2.5 flex items-center">
+                        <span class="w-1.5 h-5 bg-emerald-600 rounded-full mr-2.5"></span>
                         Detail Perawatan
                     </h3>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Jenis Rawat</label>
-                            <select name="jenis_rawat" id="jenis_rawat" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="jenis_rawat" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Jenis Rawat</label>
+                            <select name="jenis_rawat" id="jenis_rawat"
+                                    class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                                 <option value="1" selected>Rawat Inap</option>
                                 <option value="2">Rawat Jalan</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Kelas Rawat</label>
-                            <select name="kelas_rawat" id="kelas_rawat" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="kelas_rawat" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Kelas Rawat</label>
+                            <select name="kelas_rawat" id="kelas_rawat"
+                                    class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                                 <option value="1">Kelas 1</option>
                                 <option value="2">Kelas 2</option>
                                 <option value="3" selected>Kelas 3</option>
@@ -99,8 +124,9 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Cara Masuk</label>
-                            <select name="cara_masuk" id="cara_masuk" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="cara_masuk" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Cara Masuk</label>
+                            <select name="cara_masuk" id="cara_masuk"
+                                    class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                                 <option value="gp" selected>Rujukan FKTP</option>
                                 <option value="hosp-trans">Rujukan FKRTL</option>
                                 <option value="mp">Rujukan Spesialis</option>
@@ -111,12 +137,12 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Discharge Status</label>
-                            <select name="discharge_status" id="discharge_status" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="discharge_status" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Discharge Status</label>
+                            <select name="discharge_status" id="discharge_status"
+                                    class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                                 <option value="1" selected>Atas persetujuan dokter</option>
                                 <option value="2">Dirujuk</option>
                                 <option value="3">Atas permintaan sendiri</option>
-                                <option value="4">Meninggal</option>
                                 <option value="4">Meninggal</option>
                                 <option value="5">Lain-lain</option>
                             </select>
@@ -125,199 +151,231 @@
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Sistole / Diastole</label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" name="sistole" id="sistole" value="110" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2 border text-center">
-                                <span>/</span>
-                                <input type="number" name="diastole" id="diastole" value="60" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2 border text-center">
+                            <label for="sistole" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Sistole / Diastole</label>
+                            <div class="mt-1.5 flex items-center gap-2">
+                                <input type="number" name="sistole" id="sistole" value="110"
+                                       class="block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-center text-sm transition-all">
+                                <span class="text-slate-500 font-bold">/</span>
+                                <input type="number" name="diastole" id="diastole" value="60"
+                                       class="block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-center text-sm transition-all">
                             </div>
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">Berat Lahir (gram)</label>
-                            <input type="number" name="birth_weight" id="birth_weight" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="birth_weight" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Berat Lahir (gram)</label>
+                            <input type="number" name="birth_weight" id="birth_weight" value="0"
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                     </div>
                 </div>
 
                 <!-- Section 3: Indikator Khusus -->
                 <div class="space-y-4">
-                    <h3 class="font-bold text-gray-800 border-b pb-2 flex items-center">
-                        <span class="w-2 h-6 bg-purple-500 rounded mr-2"></span>
+                    <h3 class="font-bold text-slate-900 border-b border-slate-200/80 pb-2.5 flex items-center">
+                        <span class="w-1.5 h-5 bg-indigo-600 rounded-full mr-2.5"></span>
                         Indikator & Coder
                     </h3>
                     
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">ADL Sub Acute</label>
-                            <input type="number" name="adl_sub_acute" id="adl_sub_acute" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="adl_sub_acute" class="block text-xs font-bold uppercase tracking-wider text-slate-700">ADL Sub Acute</label>
+                            <input type="number" name="adl_sub_acute" id="adl_sub_acute" value="0"
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">ADL Chronic</label>
-                            <input type="number" name="adl_chronic" id="adl_chronic" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="adl_chronic" class="block text-xs font-bold uppercase tracking-wider text-slate-700">ADL Chronic</label>
+                            <input type="number" name="adl_chronic" id="adl_chronic" value="0"
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">ICU Indikator</label>
-                            <input type="number" name="icu_indikator" id="icu_indikator" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="icu_indikator" class="block text-xs font-bold uppercase tracking-wider text-slate-700">ICU Indikator</label>
+                            <input type="number" name="icu_indikator" id="icu_indikator" value="0"
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-600">ICU LOS</label>
-                            <input type="number" name="icu_los" id="icu_los" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                            <label for="icu_los" class="block text-xs font-bold uppercase tracking-wider text-slate-700">ICU LOS</label>
+                            <input type="number" name="icu_los" id="icu_los" value="0"
+                                   class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-semibold text-gray-600">Coder NIK</label>
-                        <input readonly type="text" name="coder_nik" id="coder_nik" value="" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                        <label for="coder_nik" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Coder NIK</label>
+                        <input readonly type="text" name="coder_nik" id="coder_nik" value=""
+                               class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-slate-100/80 text-slate-700 font-mono shadow-sm p-2.5 text-sm cursor-not-allowed">
                     </div>
                 </div>
             </div>
 
             <!-- Tarif RS Section (Nested Data) -->
-            <div class="mt-10">
-                <h3 class="font-bold text-gray-800 border-b pb-2 mb-4 flex items-center">
-                    <span class="w-2 h-6 bg-red-500 rounded mr-2"></span>
+            <div class="mt-8 pt-6 border-t border-slate-200/80">
+                <h3 class="font-bold text-slate-900 mb-4 flex items-center">
+                    <span class="w-1.5 h-5 bg-red-600 rounded-full mr-2.5"></span>
                     Rincian Tarif Rumah Sakit
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 bg-white/55 backdrop-blur-md p-4 md:p-5 rounded-2xl border border-white/80 shadow-inner">
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Prosedur Non Bedah</label>
-                        <input type="number" id="prosedur_non_bedah" name="tarif_rs_prosedur_non_bedah" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="prosedur_non_bedah" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Prosedur Non Bedah</label>
+                        <input type="number" id="prosedur_non_bedah" name="tarif_rs_prosedur_non_bedah" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Prosedur Bedah</label>
-                        <input type="number" id="prosedur_bedah" name="tarif_rs_prosedur_bedah" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="prosedur_bedah" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Prosedur Bedah</label>
+                        <input type="number" id="prosedur_bedah" name="tarif_rs_prosedur_bedah" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Konsultasi</label>
-                        <input type="number" id="konsultasi" name="tarif_rs_konsultasi" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="konsultasi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Konsultasi</label>
+                        <input type="number" id="konsultasi" name="tarif_rs_konsultasi" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Tenaga Ahli</label>
-                        <input type="number" id="tenaga_ahli" name="tarif_rs_tenaga_ahli" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="tenaga_ahli" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tenaga Ahli</label>
+                        <input type="number" id="tenaga_ahli" name="tarif_rs_tenaga_ahli" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Keperawatan</label>
-                        <input type="number" id="keperawatan" name="tarif_rs_keperawatan" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="keperawatan" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Keperawatan</label>
+                        <input type="number" id="keperawatan" name="tarif_rs_keperawatan" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Penunjang</label>
-                        <input type="number" id="penunjang" name="tarif_rs_penunjang" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="penunjang" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Penunjang</label>
+                        <input type="number" id="penunjang" name="tarif_rs_penunjang" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Radiologi</label>
-                        <input type="number" id="radiologi" name="tarif_rs_radiologi" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="radiologi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Radiologi</label>
+                        <input type="number" id="radiologi" name="tarif_rs_radiologi" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Rehabilitasi</label>
-                        <input type="number" id="rehabilitasi" name="tarif_rs_rehabilitasi" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="rehabilitasi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Rehabilitasi</label>
+                        <input type="number" id="rehabilitasi" name="tarif_rs_rehabilitasi" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Laboratorium</label>
-                        <input type="number" id="laboratorium" name="tarif_rs_laboratorium" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="laboratorium" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Laboratorium</label>
+                        <input type="number" id="laboratorium" name="tarif_rs_laboratorium" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Kamar</label>
-                        <input type="number" id="kamar" name="tarif_rs_kamar" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="kamar" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Kamar</label>
+                        <input type="number" id="kamar" name="tarif_rs_kamar" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Obat</label>
-                        <input type="number" id="obat" name="tarif_rs_obat" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="obat" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Obat</label>
+                        <input type="number" id="obat" name="tarif_rs_obat" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Alkes</label>
-                        <input type="number" id="alkes" name="tarif_rs_alkes" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="alkes" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Alkes</label>
+                        <input type="number" id="alkes" name="tarif_rs_alkes" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">BMHP</label>
-                        <input type="number" id="bmhp" name="tarif_rs_bmhp" value="" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="bmhp" class="text-xs font-bold text-slate-700 uppercase tracking-wider">BMHP</label>
+                        <input type="number" id="bmhp" name="tarif_rs_bmhp" value=""
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Pelayanan Darah</label>
-                        <input type="number" id="pelayanan_darah" name="tarif_rs_pelayanan_darah" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="pelayanan_darah" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Pelayanan Darah</label>
+                        <input type="number" id="pelayanan_darah" name="tarif_rs_pelayanan_darah" value="0"
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Rawat Intensif</label>
-                        <input type="number" id="rawat_intensif" name="tarif_rs_rawat_intensif" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="rawat_intensif" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Rawat Intensif</label>
+                        <input type="number" id="rawat_intensif" name="tarif_rs_rawat_intensif" value="0"
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Obat Kronis</label>
-                        <input type="number" id="obat_kronis" name="tarif_rs_obat_kronis" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="obat_kronis" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Obat Kronis</label>
+                        <input type="number" id="obat_kronis" name="tarif_rs_obat_kronis" value="0"
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Obat Kemoterapi</label>
-                        <input type="number" id="obat_kemoterapi" name="tarif_rs_obat_kemoterapi" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="obat_kemoterapi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Obat Kemoterapi</label>
+                        <input type="number" id="obat_kemoterapi" name="tarif_rs_obat_kemoterapi" value="0"
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                     <div>
-                        <label class="text-xs font-bold text-gray-500 uppercase">Sewa Alat</label>
-                        <input type="number" id="sewa_alat" name="tarif_rs_sewa_alat" value="0" class="mt-1 block w-full rounded border-gray-300 shadow-sm focus:ring-blue-500 p-2 text-sm">
+                        <label for="sewa_alat" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Sewa Alat</label>
+                        <input type="number" id="sewa_alat" name="tarif_rs_sewa_alat" value="0"
+                               class="mt-1 block w-full rounded-xl border border-slate-300/80 bg-white/90 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2 text-sm transition-all">
                     </div>
                 </div>
-                 <div class="mt-4 flex justify-between items-center text-sm text-gray-500" >
-                    <span>Menyatakan benar bahwa data tarif yang tersebut di atas adalah benar sesuai dengan kondisi yang sesungguhnya</span>
-                 </div>
+                <p class="mt-3 text-xs sm:text-sm text-slate-600 italic">
+                    * Menyatakan benar bahwa data tarif yang tersebut di atas adalah benar sesuai dengan kondisi yang sesungguhnya.
+                </p>
             </div>
 
-            <!-- Additional Info -->
-            <div class="mt-10 grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+            <!-- Additional Info & Submit -->
+            <div class="mt-8 pt-6 border-t border-slate-200/80 grid grid-cols-1 md:grid-cols-4 gap-5 items-end">
                 <div>
-                    <label class="block text-sm font-semibold text-gray-600">Dializer Single Use</label>
-                    <select name="dializer_single_use" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
-                        <option value="1">single use</option>
-                        <option value="0" selected>multiple use</option>
+                    <label for="dializer_single_use" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Dializer Single Use</label>
+                    <select id="dializer_single_use" name="dializer_single_use"
+                            class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
+                        <option value="1">Single Use</option>
+                        <option value="0" selected>Multiple Use</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-600">Kantong Darah</label>
-                    <input type="number" id="kantong_darah" name="kantong_darah" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border">
+                    <label for="kantong_darah" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Kantong Darah</label>
+                    <input type="number" id="kantong_darah" name="kantong_darah" value="0"
+                           class="mt-1.5 block w-full rounded-xl border border-slate-300/80 bg-white/80 text-slate-900 shadow-sm focus:bg-white focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20 focus:outline-none p-2.5 text-sm transition-all">
                 </div>
                 <div>
-                    <label class="block text-sm font-semibold text-gray-600">Payor Code</label>
-                    <input readonly type="text" name="payor_cd" value="JKN" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 bg-gray-50 p-2.5 border uppercase font-bold text-blue-700">
+                    <label for="payor_cd" class="block text-xs font-bold uppercase tracking-wider text-slate-700">Payor Code</label>
+                    <input readonly type="text" id="payor_cd" name="payor_cd" value="JKN"
+                           class="mt-1.5 block w-full rounded-xl border border-blue-200 bg-blue-50/80 text-blue-800 shadow-sm p-2.5 uppercase font-bold text-sm cursor-not-allowed">
                 </div>
                 <div class="flex justify-end">
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition duration-200 transform hover:-translate-y-1">
+                    <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-2.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 transform hover:-translate-y-0.5 cursor-pointer">
                         Kirim Data Klaim
                     </button>
                 </div>
             </div>
-            
         </form>
     </div>
-</div>
-<div class="max-w-7xl mx-auto px-4 py-8">
-    <div class="bg-white rounded-lg shadow-md p-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-6 border-b pb-2">Input Diagnosa & Prosedur IDRG</h2>
+
+    <!-- Card 2: Input Diagnosa & Prosedur IDRG -->
+    <div class="bg-white/75 backdrop-blur-xl border border-white/70 rounded-2xl shadow-lg shadow-blue-950/10 overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-slate-900 to-blue-950 px-6 py-4 border-b border-white/20 flex items-center gap-3.5">
+            <span class="w-1.5 h-7 bg-gradient-to-b from-blue-500 to-red-500 rounded-full flex-shrink-0"></span>
+            <h2 class="text-lg sm:text-xl font-bold text-white">Input Diagnosa & Prosedur IDRG</h2>
+        </div>
         
-        <form id="form_diagnosa" class="space-y-8">
-            
+        <form id="form_diagnosa_IDRG" class="p-6 md:p-8 space-y-6">
             <!-- SEKSI DIAGNOSA -->
             <div class="space-y-4">
                 <div class="space-y-2">
-                    <label for="idrg_diagnosa_set" class="block text-sm font-semibold text-gray-700">
+                    <label for="idrg_diagnosa_set" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Cari IDRG Diagnosa
                     </label>
-                    <select id="idrg_diagnosa_set" name="idrg_diagnosa_set[]" class="w-full" multiple="multiple" disabled>
+                    <select id="idrg_diagnosa_set" name="idrg_diagnosa_set[]" class="w-full " multiple="multiple" disabled>
                     </select>
                 </div>
 
                 <!-- Hasil List Diagnosa -->
-                <div id="diagnosa-list-container" class="hidden">
-                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Diagnosa Terpilih:</h3>
-                    <div id="idrg_diagnosa_tags" class="flex flex-col gap-1">
+                <div id="diagnosa-list-container" class="hidden bg-white/60 backdrop-blur-md p-4 rounded-xl border border-white/80">
+                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">Diagnosa Terpilih:</h3>
+                    <div id="idrg_diagnosa_tags" class="flex flex-col gap-1.5">
                         <!-- Rendered by JS -->
                     </div>
                 </div>
             </div>
 
-            <hr class="border-gray-100">
+            <hr class="border-slate-200/80">
 
             <!-- SEKSI PROSEDUR -->
             <div class="space-y-4">
                 <div class="space-y-2">
-                    <label for="idrg_procedure_set" class="block text-sm font-semibold text-gray-700">
+                    <label for="idrg_procedure_set" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Cari IDRG Procedure
                     </label>
                     <select id="idrg_procedure_set" name="idrg_procedure_set[]" class="w-full" multiple="multiple" disabled>
@@ -326,16 +384,16 @@
 
                 <!-- Tabel Prosedur + Jumlah -->
                 <div id="procedure-table-container" class="hidden">
-                    <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Detail Prosedur & Jumlah:</h3>
-                    <div class="overflow-x-auto border rounded-lg">
-                        <table class="min-w-full divide-y divide-gray-200">
-                            <thead class="bg-gray-50">
+                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">Detail Prosedur & Jumlah:</h3>
+                    <div class="overflow-x-auto bg-white/80 backdrop-blur-md border border-slate-200/80 rounded-xl shadow-sm">
+                        <table class="min-w-full divide-y divide-slate-200/80">
+                            <thead class="bg-slate-900 text-white">
                                 <tr>
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500">Kode/Nama Prosedur</th>
-                                    <th class="px-4 py-2 text-left text-xs font-medium text-gray-500 w-32">Jumlah</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider">Kode/Nama Prosedur</th>
+                                    <th class="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider w-32">Jumlah</th>
                                 </tr>
                             </thead>
-                            <tbody id="procedure-list-body" class="bg-white divide-y divide-gray-200 text-sm">
+                            <tbody id="procedure-list-body" class="divide-y divide-slate-200/80 text-sm text-slate-800">
                                 <!-- Rendered by JS -->
                             </tbody>
                         </table>
@@ -343,14 +401,18 @@
                 </div>
             </div>
 
-            <div class="pt-6 border-t flex justify-end">
-                <button type="submit" id="submit-button-IDRG" class="bg-gray-300 text-gray-600 font-bold py-2.5 px-8 rounded-lg rounded-lg shadow-lg transition duration-200 transform hover:-translate-y-1 cursor-not-allowed" disabled>
+            <div class="pt-6 border-t border-slate-200/80 flex justify-end">
+                <button type="submit" id="submit-button-IDRG"
+                        class="bg-slate-300/90 text-slate-600 font-bold py-2.5 px-8 rounded-xl shadow-md transition-all duration-200 cursor-not-allowed" disabled>
                     GROUPING IDRG
                 </button>
             </div>
         </form>
     </div>
+
+    <!-- Container Dinamis IDRG & INACBG -->
+    <div id="idrg-container" class="empty:hidden"></div>
+    <div id="inacbg-diagnosa-container" class="empty:hidden"></div>
+    <div id="inacbg-container" class="empty:hidden"></div>
+
 </div>
-<div id="idrg-container"></div>
-<div id="inacbg-diagnosa-container"></div>
-<div id="inacbg-container"></div>

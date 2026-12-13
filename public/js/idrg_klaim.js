@@ -15,7 +15,6 @@ function renderIDRG(responseData, no_sep) {
     let jenis_rawat = document.getElementById('jenis_rawat').value == "2" ? "Rawat Jalan" : "Rawat Inap";
     let los = document.getElementById('los').value
     let logic_version = ConvertlogicVersion(data.logic_version);
-    console.log(data);
     const container = document.getElementById('idrg-container');
     const html = `<div class="max-w-7xl mx-auto px-4 py-8">
                 <div class="bg-white rounded-lg shadow-md p-6">
@@ -67,7 +66,6 @@ function renderIDRG(responseData, no_sep) {
             </div>
             `;
     container.innerHTML = html;
-    console.log(container);
 
     // Tambahkan event listener untuk tombol
     const buttonEdit = document.getElementById('btn-IDRG');
