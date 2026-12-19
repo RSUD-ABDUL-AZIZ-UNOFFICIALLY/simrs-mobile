@@ -1,7 +1,7 @@
 import { getCookieValue, claim, losCalculator, losCalculator2 } from "./cookie.js";
 import { renderIDRG, ungroupableIDRG, formatdate } from './idrg_klaim.js';
 import { procedure_set, diagnosa_set, get_idrg_diagnosa, get_idrg_procedure } from './diagnosa.js';
-import { inputInacbg, inacbg_diagnosa_set, inacbg_procedure_set, renderInacbg } from './inacbg.js';
+import { inputInacbg, inacbg_diagnosa_set, inacbg_procedure_set, get_inacbg_diagnosa_set, get_inacbg_procedure_set, renderInacbg } from './inacbg.js';
 
 const token = getCookieValue('token');
 const API_URL = getCookieValue('API_URL');
@@ -346,10 +346,12 @@ async function cekclaim(no_sep) {
                 }
             }
             if (data.diagnosa) {
-                inacbg_diagnosa_set(data.diagnosa.split('#'));
+                get_inacbg_diagnosa_set(no_sep)
+                // inacbg_diagnosa_set(data.diagnosa.split('#'));
             }
             if (data.procedure) {
-                inacbg_procedure_set(data.procedure.split('#'));
+                // inacbg_procedure_set(data.procedure.split('#'));
+                get_inacbg_procedure_set(no_sep)
             }
             if (data.grouper?.response_inacbg) {
                 renderInacbg(data.grouper.response_inacbg, data.nomor_sep, data)

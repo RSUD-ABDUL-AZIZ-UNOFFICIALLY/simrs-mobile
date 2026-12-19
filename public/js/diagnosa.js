@@ -196,45 +196,42 @@ async function get_idrg_diagnosa(no_sep) {
         })
     });
     const response = await res.json();
-    let rawData = response.data.data;
-    const container = $('#diagnosa-list-container');
-    const tableBody = $('#idrg_diagnosa_tags');
+    // Jaga-jaga perbedaan nesting response.data.data atau response.data
+    let rawData = response.data.data || response.data;
     const $select_diagnosa_idrg = $('#idrg_diagnosa_set');
 
+    // Reset state dan bersihkan option lama di Select2 agar tidak duplikat/nyangkut
+    selectedDiagnosaOrder = [];
+    $select_diagnosa_idrg.empty();
 
-    diagnosaIDRG = [];
-    tableBody.empty();
+    if (rawData && rawData.expanded && rawData.expanded.length > 0) {
+        // Pastikan urutan sesuai field "no" dari server (opsional tapi aman)
+        const sortedData = [...rawData.expanded].sort((a, b) => Number(a.no) - Number(b.no));
 
-    if (rawData.expanded.length > 0) {
-        container.removeClass('hidden');
+        sortedData.forEach((item, index) => {
+            const displayText = `${item.display} (${item.code})`;
 
-        rawData.expanded.forEach((item, index) => {
-            if ($select_diagnosa_idrg.find(`option[value="${item.code}"]`).length === 0) {
-                const opt = new Option(`${item.display} (${item.code})`, item.code, true, true);
-                $select_diagnosa_idrg.append(opt);
-            }
-            const isPrimary = index === 0;
-            const label = isPrimary ? 'Primary' : 'Secondary';
-            const badgeClass = isPrimary
-                ? 'text-blue-700 bg-blue-100 px-2 py-0.5 rounded'
-                : 'text-gray-600 bg-gray-100 px-2 py-0.5 rounded';
+            // 1. Tambahkan option ke Select2
+            const opt = new Option(displayText, item.code, true, true);
+            $select_diagnosa_idrg.append(opt);
 
-            tableBody.append(`
-                <tr>
-                    <td class="underline px-4 py-3 font-medium text-gray-700">
-                        <span data-code="${item.code}" class="text-yellow-800 px-2 py-1 rounded-full">${item.display}</span>
-                        <span class="bg-stone-100 px-1">${item.code}</span>
-                        <span class="text-xs font-semibold ml-2 ${badgeClass}">${label}</span>
-                    </td>
-                </tr>
-            `);
-
-            diagnosaIDRG.push(item.id);
+            // 2. Masukkan ke state selectedDiagnosaOrder dengan format yang sama seperti processResults Select2
+            selectedDiagnosaOrder.push({
+                id: item.code,
+                text: displayText,
+                display: item.display, // jaga-jaga jika renderDiagnosaTable butuh item.display
+                code: item.code,       // jaga-jaga jika renderDiagnosaTable butuh item.code
+                validcode: item.validcode,
+                // Response idrg_diagnosa_get tidak mengembalikan field accpdx,
+                // jadi fallback "Y" untuk index 0 agar validasi unselect tidak false-positive
+                accpdx: item.accpdx || (index === 0 ? "Y" : "N")
+            });
         });
-        $select_diagnosa_idrg.trigger('change');
-    } else {
-        container.addClass('hidden');
     }
+
+    // Sinkronkan tampilan Select2 dan render ulang tabel menggunakan fungsi yang sudah ada
+    $select_diagnosa_idrg.trigger('change');
+    renderDiagnosaTable();
 }
 
 
@@ -251,52 +248,37 @@ async function get_idrg_procedure(no_sep) {
         })
     });
     const response = await res.json();
-    let rawData = response.data.data;
-    const container = $('#procedure-table-container');
-    const tableBody = $('#procedure-list-body');
+    let rawData = response.data.data || response.data;
     const $select_procedure_idrg = $('#idrg_procedure_set');
-    const existingQty = {};
-    tableBody.find('input').each(function () {
-        existingQty[$(this).attr('data-unique-id')] = $(this).val();
-    });
 
-    tableBody.empty();
+    // Bersihkan option dan pilihan lama agar tidak duplikat saat dipanggil ulang
+    $select_procedure_idrg.empty();
 
-    if (rawData.expanded.length > 0) {
-        container.removeClass('hidden');
-        rawData.expanded.forEach(item => {
-            if ($select_procedure_idrg.find(`option[value="${item.code}"]`).length === 0) {
-                const opt = new Option(`${item.display} (${item.code})`, item.no, true, true);
-                $select_procedure_idrg.append(opt);
-            }
+    if (rawData && rawData.expanded && rawData.expanded.length > 0) {
+        rawData.expanded.forEach((item, index) => {
+            // Tambahkan index agar uniqueId tidak bentrok karena loop berjalan sangat cepat
+            const uniqueId = `${item.code}_idx_${Date.now()}_${index}`;
+            const displayText = `${item.display} (${item.code})`;
 
+            const newOption = new Option(displayText, uniqueId, true, true);
 
-            tableBody.append(`
-                <tr>
-                    <td class="px-4 py-3 font-medium text-gray-700">
-                        ${item.display} (${item.code})
-                        <input type="hidden" name="procedure_code[]" value="${item.code}">
-                    </td>
-                    <td class="px-4 py-3">
-                        <input type="number" 
-                               name="procedure_qty[]" 
-                               data-unique-id="${item.no}"
-                               value="${item.multiplicity}" 
-                               min="1" 
-                               class="w-20 rounded border-gray-300 p-1 text-center border">
-                    </td>
-                    <td class="px-4 py-3 text-right">
-                        <button type="button" class="text-red-500 hover:text-red-700 remove-proc" data-id="${item.no}">
-                            Hapus
-                        </button>
-                    </td>
-                </tr>
-            `);
+            // Set atribut & data sesuai yang dibaca oleh event .on('change') Select2
+            $(newOption).attr('data-original-code', item.code);
+            $(newOption).data('procedure_qty', item.multiplicity || 1);
+            $(newOption).data('full-data', {
+                id: item.code,
+                text: displayText,
+                validcode: item.validcode,
+                multiplicity: item.multiplicity
+            });
+
+            $select_procedure_idrg.append(newOption);
         });
-        $select_procedure_idrg.trigger('change');
-    } else {
-        container.addClass('hidden');
     }
+
+    // Trigger 'change' sekali saja di luar loop agar event .on('change') Select2
+    // otomatis me-render tabel #procedure-list-body dan menampilkan/menyembunyikan container
+    $select_procedure_idrg.trigger('change');
 }
 // --- LOGIC PROSEDUR ---
 $('#idrg_procedure_set').select2({
@@ -482,66 +464,66 @@ $('#form_diagnosa_IDRG').on('submit', async function (e) {
         .join('#');
     console.log(listDiagnosaIDRG)
     console.log(listProcedureIDRG)
-    // try {
-    //     await claim({
-    //         metadata: {
-    //             method: "idrg_diagnosa_set",
-    //             nomor_sep: no_sep
-    //         },
-    //         data: {
-    //             diagnosa: listDiagnosaIDRG
-    //         }
-    //     });
+    try {
+        await claim({
+            metadata: {
+                method: "idrg_diagnosa_set",
+                nomor_sep: no_sep
+            },
+            data: {
+                diagnosa: listDiagnosaIDRG
+            }
+        });
 
-    //     await claim({
-    //         metadata: {
-    //             method: "idrg_procedure_set",
-    //             nomor_sep: no_sep
-    //         },
-    //         data: {
-    //             procedure: listProcedureIDRG
-    //         }
-    //     });
+        await claim({
+            metadata: {
+                method: "idrg_procedure_set",
+                nomor_sep: no_sep
+            },
+            data: {
+                procedure: listProcedureIDRG
+            }
+        });
 
-    //     const gruper_IDRG = await claim({
-    //         metadata: {
-    //             method: "grouper",
-    //             stage: "1",
-    //             grouper: "idrg"
-    //         },
-    //         data: {
-    //             nomor_sep: no_sep
-    //         }
-    //     });
+        const gruper_IDRG = await claim({
+            metadata: {
+                method: "grouper",
+                stage: "1",
+                grouper: "idrg"
+            },
+            data: {
+                nomor_sep: no_sep
+            }
+        });
 
-    //     console.log(gruper_IDRG.data);
+        console.log(gruper_IDRG.data);
 
-    //     if (gruper_IDRG?.data?.metadata?.code == "400") {
-    //         Swal.fire({
-    //             title: 'Nomor SEP: ' + no_sep + ' gagal di proses',
-    //             text: gruper_IDRG.data.metadata.message,
-    //             icon: 'warning',
-    //             confirmButtonText: 'OK'
-    //         });
-    //         return;
-    //     }
+        if (gruper_IDRG?.data?.metadata?.code == "400") {
+            Swal.fire({
+                title: 'Nomor SEP: ' + no_sep + ' gagal di proses',
+                text: gruper_IDRG.data.metadata.message,
+                icon: 'warning',
+                confirmButtonText: 'OK'
+            });
+            return;
+        }
 
-    //     const responseIdrg = gruper_IDRG?.data?.response_idrg;
-    //     if (responseIdrg) {
-    //         if (responseIdrg.mdc_number == "36") {
-    //             ungroupableIDRG(responseIdrg, no_sep);
-    //         } else {
-    //             renderIDRG(responseIdrg, no_sep);
-    //         }
-    //     }
-    // } catch (error) {
-    //     console.error("Error grouping IDRG:", error);
-    //     Swal.fire({
-    //         title: 'Terjadi Kesalahan',
-    //         text: 'Gagal memproses Grouping IDRG.',
-    //         icon: 'error'
-    //     });
-    // }
+        const responseIdrg = gruper_IDRG?.data?.response_idrg;
+        if (responseIdrg) {
+            if (responseIdrg.mdc_number == "36") {
+                ungroupableIDRG(responseIdrg, no_sep);
+            } else {
+                renderIDRG(responseIdrg, no_sep);
+            }
+        }
+    } catch (error) {
+        console.error("Error grouping IDRG:", error);
+        Swal.fire({
+            title: 'Terjadi Kesalahan',
+            text: 'Gagal memproses Grouping IDRG.',
+            icon: 'error'
+        });
+    }
 });
 
 export { procedure_set, diagnosa_set, get_idrg_diagnosa, get_idrg_procedure };

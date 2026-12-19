@@ -70,17 +70,20 @@ function renderIDRG(responseData, no_sep) {
     // Tambahkan event listener untuk tombol
     const buttonEdit = document.getElementById('btn-IDRG');
     if (data.status_cd == "final") {
-        inputInacbg();
-        buttonEdit.onclick = function () {
+
+        buttonEdit.onclick = function (e) {
+            e.preventDefault();
             kirimIDRG(no_sep, 'idrg_grouper_reedit');
         };
         buttonEdit.innerHTML = 'Edit Ulang iDRG';
+        inputInacbg();
         const submitButton = document.getElementById('submit-button-IDRG');
         if (submitButton) {
             submitButton.remove();
         }
     } else {
-        buttonEdit.onclick = function () {
+        buttonEdit.onclick = function (e) {
+            e.preventDefault();
             kirimIDRG(no_sep, 'idrg_grouper_final');
             // let importIDRG = {
             //     "metadata": {

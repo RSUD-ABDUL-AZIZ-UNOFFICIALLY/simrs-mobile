@@ -21,19 +21,29 @@ async function inputInacbg() {
 
         <form id="form_diagnosa_inacbg" class="p-6 md:p-8 space-y-6">
             <!-- SEKSI DIAGNOSA -->
-            <div class="space-y-4">
-                <div class="space-y-2">
+                <div class="space-y-4">
+                <div class="space-y-1.5">
                     <label for="incabg_diagnosa_set" class="block text-xs font-bold uppercase tracking-wider text-slate-700">
                         Cari INACBG Diagnosa
                     </label>
-                    <select id="incabg_diagnosa_set" name="incabg_diagnosa_set[]" class="w-full" multiple="multiple">
-                    </select>
+                    <select id="incabg_diagnosa_set" name="incabg_diagnosa_set[]" class="w-full" multiple="multiple"></select>
                 </div>
 
                 <!-- Hasil List Diagnosa -->
-                <div id="diagnosa_inacbg_list_container" class="hidden bg-white/60 backdrop-blur-md p-4 rounded-xl border border-white/80">
-                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">Diagnosa Terpilih:</h3>
-                    <div id="inacbg_diagnosa_tags" class="flex flex-col gap-1.5">
+                <div id="diagnosa_inacbg_list_container" class="hidden bg-white/70 backdrop-blur-md p-4 rounded-xl border border-slate-200/80 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                                Diagnosa Terpilih
+                                <span id="inacbg_diagnosa_count" class="px-2 py-0.5 text-[11px] font-semibold bg-slate-200/80 text-slate-700 rounded-full">0</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">
+                                Seret ikon <span class="font-bold">⋮⋮</span> untuk mengubah urutan (urutan paling atas otomatis menjadi <strong>Primary</strong>).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="inacbg_diagnosa_tags" class="flex flex-col gap-2">
                         <!-- Rendered by JS -->
                     </div>
                 </div>
@@ -77,7 +87,47 @@ async function inputInacbg() {
     container.innerHTML = html;
     diagnosaINACBG = [];
     procedureINACBG = [];
+    function syncInacbgOrderFromDOM() {
+        const $select = $('#incabg_diagnosa_set');
+        const $items = $('#inacbg_diagnosa_tags .diagnosa-drag-item');
 
+        diagnosaINACBG = [];
+
+        $items.each(function (index) {
+            const $el = $(this);
+            const code = String($el.data('code'));
+            const isPrimary = index === 0;
+
+            // 1. Update array state
+            diagnosaINACBG.push(code);
+
+            // 2. Update nomor urut
+            $el.find('.diag-order-num').text(index + 1);
+
+            // 3. Update badge Primary / Secondary
+            const $badge = $el.find('.diag-badge');
+            if (isPrimary) {
+                $badge
+                    .text('Primary')
+                    .removeClass('bg-slate-100 text-slate-600 border-slate-200 font-semibold')
+                    .addClass('bg-blue-100 text-blue-800 border-blue-200 font-bold');
+            } else {
+                $badge
+                    .text('Secondary')
+                    .removeClass('bg-blue-100 text-blue-800 border-blue-200 font-bold')
+                    .addClass('bg-slate-100 text-slate-600 border-slate-200 font-semibold');
+            }
+
+            // 4. Urutkan ulang elemen <option> di dalam Select2 agar ikut sinkron
+            const $opt = $select.find(`option[value="${code}"]`);
+            if ($opt.length) {
+                $opt.detach();
+                $select.append($opt);
+            }
+        });
+
+        $('#inacbg_diagnosa_count').text(diagnosaINACBG.length);
+    }
     // --- SELECT2 DIAGNOSA INACBG ---
     $('#incabg_diagnosa_set').select2({
         ajax: {
@@ -134,40 +184,175 @@ async function inputInacbg() {
         minimumInputLength: 2,
         width: '100%',
         selectOnClose: true
-    }).on('change', function () {
-        const $select = $(this);
-        const selectedData = $select.select2('data');
-        const listContainer = $('#diagnosa_inacbg_list_container');
-        const tagsContainer = $('#inacbg_diagnosa_tags');
+    })
+        // .on('change', function () {
+        //     const $select = $(this);
+        //     const selectedData = $select.select2('data');
+        //     const listContainer = $('#diagnosa_inacbg_list_container');
+        //     const tagsContainer = $('#inacbg_diagnosa_tags');
 
-        diagnosaINACBG = [];
-        tagsContainer.empty();
+        //     diagnosaINACBG = [];
+        //     tagsContainer.empty();
 
-        if (selectedData.length > 0) {
+        //     if (selectedData.length > 0) {
 
 
-            listContainer.removeClass('hidden');
-            selectedData.forEach((item, index) => {
-                const isPrimary = index === 0;
-                const badgeClass = isPrimary
-                    ? 'bg-blue-100 text-blue-800 font-bold'
-                    : 'bg-slate-100 text-slate-600 font-semibold';
-                const badgeText = isPrimary ? 'Primary' : 'Secondary';
+        //         listContainer.removeClass('hidden');
+        //         selectedData.forEach((item, index) => {
+        //             const isPrimary = index === 0;
+        //             const badgeClass = isPrimary
+        //                 ? 'bg-blue-100 text-blue-800 font-bold'
+        //                 : 'bg-slate-100 text-slate-600 font-semibold';
+        //             const badgeText = isPrimary ? 'Primary' : 'Secondary';
 
-                tagsContainer.append(`
-                <div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-white/80 border border-slate-200/80 text-sm">
-                    <span data-code="${item.id}" class="font-medium text-slate-800">${item.text}</span>
-                    <span class="text-xs px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+        //             tagsContainer.append(`
+        //             <div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-white/80 border border-slate-200/80 text-sm">
+        //                 <span data-code="${item.id}" class="font-medium text-slate-800">${item.text}</span>
+        //                 <span class="text-xs px-2.5 py-0.5 rounded-full ${badgeClass}">${badgeText}</span>
+        //             </div>
+        //         `);
+        //             diagnosaINACBG.push(item.id);
+        //         });
+        //     } else {
+        //         listContainer.addClass('hidden');
+        //     }
+        // });
+
+        // --- SELECT2 PROSEDUR INACBG ---
+        .on('change', function () {
+            const $select = $(this);
+            const selectedData = $select.select2('data');
+            const listContainer = $('#diagnosa_inacbg_list_container');
+            const tagsContainer = $('#inacbg_diagnosa_tags');
+
+            diagnosaINACBG = [];
+            tagsContainer.empty();
+
+            if (selectedData.length > 0) {
+                listContainer.removeClass('hidden');
+                $('#inacbg_diagnosa_count').text(selectedData.length);
+
+                selectedData.forEach((item, index) => {
+                    const $opt = $select.find(`option[value="${item.id}"]`);
+                    const validcode = String(item.validcode ?? $opt.attr('data-validcode') ?? "1");
+                    const isInvalid = validcode === "0";
+                    const errorMsg = $opt.attr('data-error-msg') || 'Kode diagnosa tidak valid (tidak bisa digunakan untuk grouping)';
+
+                    const isPrimary = index === 0;
+                    const badgeClass = isPrimary
+                        ? 'bg-blue-100 text-blue-800 border-blue-200 font-bold'
+                        : 'bg-slate-100 text-slate-600 border-slate-200 font-semibold';
+                    const badgeText = isPrimary ? 'Primary' : 'Secondary';
+
+                    const cardClass = isInvalid
+                        ? 'bg-red-50/90 border-red-300 hover:border-red-400'
+                        : 'bg-white border-slate-200 hover:border-slate-300';
+                    const textClass = isInvalid ? 'text-red-700' : 'text-slate-800';
+                    const errorHtml = isInvalid
+                        ? `<div class="text-xs text-red-600 mt-1.5 pl-8 font-medium flex items-center gap-1">
+                        <span>⚠️</span><span>${errorMsg}</span>
+                   </div>`
+                        : '';
+
+                    tagsContainer.append(`
+                <div class="diagnosa-drag-item group flex flex-col px-3 py-2.5 rounded-lg border shadow-xs transition-all duration-150 cursor-grab active:cursor-grabbing select-none ${cardClass}"
+                     draggable="true"
+                     data-code="${item.id}">
+                    <div class="flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <!-- Drag Handle -->
+                            <span class="text-slate-400 group-hover:text-slate-600 shrink-0" title="Geser untuk ubah urutan">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M7 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 2zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 7 14zm6-8a2 2 0 1 0-.001-4.001A2 2 0 0 0 13 6zm0 2a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 8zm0 6a2 2 0 1 0 .001 4.001A2 2 0 0 0 13 14z"></path>
+                                </svg>
+                            </span>
+                            <!-- Nomor Urut -->
+                            <span class="diag-order-num w-5 h-5 flex items-center justify-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-600 shrink-0">
+                                ${index + 1}
+                            </span>
+                            <!-- Nama & Kode Diagnosa -->
+                            <span class="text-sm font-medium truncate ${textClass}" title="${item.text}">
+                                ${item.text}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="diag-badge text-[11px] px-2.5 py-0.5 rounded-full border ${badgeClass}">
+                                ${badgeText}
+                            </span>
+                            <button type="button"
+                                    class="remove-inacbg-diag text-slate-400 hover:text-red-600 hover:bg-red-50 p-1 rounded-md transition-colors"
+                                    data-code="${item.id}"
+                                    title="Hapus diagnosa">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    ${errorHtml}
                 </div>
             `);
-                diagnosaINACBG.push(item.id);
-            });
+
+                    diagnosaINACBG.push(item.id);
+                });
+            } else {
+                listContainer.addClass('hidden');
+                $('#inacbg_diagnosa_count').text('0');
+            }
+        });
+
+    // Hapus item langsung dari list card
+    $(document).on('click', '.remove-inacbg-diag', function (e) {
+        e.stopPropagation();
+        const code = String($(this).data('code'));
+        const $select = $('#incabg_diagnosa_set');
+        const currentVal = $select.val() || [];
+        const newVal = currentVal.filter(v => String(v) !== code);
+        $select.val(newVal).trigger('change');
+    });
+
+    // ===== Drag & Drop Logic (Native HTML5) =====
+    let draggedInacbgItem = null;
+
+    $(document).on('dragstart', '#inacbg_diagnosa_tags .diagnosa-drag-item', function (e) {
+        draggedInacbgItem = this;
+        $(this).addClass('opacity-40 ring-2 ring-blue-400');
+        e.originalEvent.dataTransfer.effectAllowed = 'move';
+    });
+
+    $(document).on('dragend', '#inacbg_diagnosa_tags .diagnosa-drag-item', function () {
+        $(this).removeClass('opacity-40 ring-2 ring-blue-400');
+        draggedInacbgItem = null;
+        syncInacbgOrderFromDOM();
+    });
+
+    $(document).on('dragover', '#inacbg_diagnosa_tags', function (e) {
+        e.preventDefault();
+        if (!draggedInacbgItem) return;
+
+        const container = this;
+        const afterElement = getDragAfterElement(container, e.originalEvent.clientY);
+        if (afterElement == null) {
+            container.appendChild(draggedInacbgItem);
         } else {
-            listContainer.addClass('hidden');
+            container.insertBefore(draggedInacbgItem, afterElement);
         }
     });
 
-    // --- SELECT2 PROSEDUR INACBG ---
+    function getDragAfterElement(container, y) {
+        const draggableElements = [...container.querySelectorAll('.diagnosa-drag-item:not(.opacity-40)')];
+
+        return draggableElements.reduce((closest, child) => {
+            const box = child.getBoundingClientRect();
+            const offset = y - box.top - box.height / 2;
+            if (offset < 0 && offset > closest.offset) {
+                return { offset: offset, element: child };
+            } else {
+                return closest;
+            }
+        }, { offset: Number.NEGATIVE_INFINITY }).element;
+    }
     $('#incabg_procedure_set').select2({
         ajax: {
             transport: function (params, success, failure) {
@@ -224,23 +409,41 @@ async function inputInacbg() {
         width: '100%',
         selectOnClose: true
     }).on('change', function () {
-        const selectedData = $(this).select2('data');
+        const $select = $(this);
+        const selectedData = $select.select2('data');
         const listContainer = $('#procedure_inacbg_list_container');
         const tagsContainer = $('#incabg_procedure_tags');
+
         procedureINACBG = [];
         tagsContainer.empty();
 
         if (selectedData.length > 0) {
             listContainer.removeClass('hidden');
             selectedData.forEach((item, index) => {
+                const $opt = $select.find(`option[value="${item.id}"]`);
+                const validcode = String(item.validcode ?? $opt.attr('data-validcode') ?? "1");
+                const isInvalid = validcode === "0";
+                const errorMsg = $opt.attr('data-error-msg') || 'Kode prosedur tidak valid (tidak bisa digunakan untuk grouping)';
+
                 const badge = index === 0
-                    ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Primary</span>`
-                    : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Secondary</span>`;
+                    ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0">Primary</span>`
+                    : `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">Secondary</span>`;
+
+                const cardClass = isInvalid
+                    ? 'bg-red-50 border-red-300'
+                    : 'bg-white/80 border-slate-200/80';
+                const textClass = isInvalid ? 'text-red-700' : 'text-slate-800';
+                const errorHtml = isInvalid
+                    ? `<div class="text-xs text-red-600 mt-1 font-medium">⚠️ ${errorMsg}</div>`
+                    : '';
 
                 tagsContainer.append(`
-                <div class="flex items-center justify-between px-3.5 py-2 rounded-lg bg-white/80 border border-slate-200/80 text-sm">
-                    <span data-code="${item.id}" class="font-medium text-slate-800">${item.text}</span>
-                    ${badge}
+                <div class="flex flex-col px-3.5 py-2 rounded-lg border text-sm ${cardClass}">
+                    <div class="flex items-center justify-between gap-2">
+                        <span data-code="${item.id}" class="font-medium ${textClass}">${item.text}</span>
+                        ${badge}
+                    </div>
+                    ${errorHtml}
                 </div>
             `);
                 procedureINACBG.push(item.id);
@@ -249,48 +452,101 @@ async function inputInacbg() {
             listContainer.addClass('hidden');
         }
     });
+    function populateSelect2Inacbg($select, expandedList) {
+        $select.empty();
 
+        if (Array.isArray(expandedList) && expandedList.length > 0) {
+            const sorted = [...expandedList].sort((a, b) => Number(a.no) - Number(b.no));
+
+            sorted.forEach(item => {
+                const displayText = `${item.display} (${item.code})`;
+                const opt = new Option(displayText, item.code, true, true);
+
+                // Simpan status validcode & pesan error dari metadata (mis. "IM tidak berlaku")
+                $(opt).attr('data-validcode', item.validcode ?? "1");
+                if (String(item.validcode) === "0" && item.metadata?.message) {
+                    $(opt).attr('data-error-msg', item.metadata.message);
+                }
+
+                $select.append(opt);
+            });
+        }
+
+        // Trigger 'change' sekali saja agar listener Select2 me-render ulang list & validasi error
+        $select.trigger('change');
+    }
     // --- EVENT: IMPORT CODING DARI IDRG KE INACBG ---
     document.getElementById('btn-IMPORT').addEventListener('click', async function () {
         const no_sep = document.getElementById('nomor_sep')?.value;
         if (!no_sep) return;
 
+        const btn = this;
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = 'Mengimport...';
+
         try {
-            const res = await claim({
-                metadata: { method: "idrg_to_inacbg_import" },
-                data: { nomor_sep: no_sep }
+            const res = await fetch(API_URL + '/api/inacbg/ws', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({
+                    "metadata": { "method": "idrg_to_inacbg_import" },
+                    "data": { "nomor_sep": no_sep }
+                })
             });
 
-            if (res?.data?.metadata?.code == "200") {
-                const diagData = res.data.data?.diagnosa?.expanded || [];
-                const procData = res.data.data?.procedure?.expanded || [];
+            const response = await res.json();
 
-                $('#incabg_diagnosa_set').empty();
-                $('#incabg_procedure_set').empty();
+            if (!response?.status || response?.data?.metadata?.code !== 200) {
+                throw new Error(response?.data?.metadata?.message || response?.message || 'Gagal mengimport data iDRG ke INACBG');
+            }
 
-                if (diagData.length > 0) {
-                    await inacbg_diagnosa_set(diagData.map(d => d.code));
-                }
-                if (procData.length > 0) {
-                    await inacbg_procedure_set(procData.map(p => p.code));
-                }
+            const resultData = response?.data?.data || {};
+            const diagnosaExpanded = resultData?.diagnosa?.expanded || [];
+            const procedureExpanded = resultData?.procedure?.expanded || [];
 
+            // 1. Isi Select2 Diagnosa & Procedure INACBG sekaligus
+            populateSelect2Inacbg($('#incabg_diagnosa_set'), diagnosaExpanded);
+            populateSelect2Inacbg($('#incabg_procedure_set'), procedureExpanded);
+
+            // 2. Cek apakah ada kode dengan validcode === "0" (seperti A91.0 "IM tidak berlaku")
+            const invalidCodes = [
+                ...diagnosaExpanded.filter(d => String(d.validcode) === "0").map(d => `${d.code}: ${d.metadata?.message || 'Tidak valid'}`),
+                ...procedureExpanded.filter(p => String(p.validcode) === "0").map(p => `${p.code}: ${p.metadata?.message || 'Tidak valid'}`)
+            ];
+
+            if (invalidCodes.length > 0) {
                 Swal.fire({
-                    title: 'Import Coding Berhasil',
-                    text: 'Diagnosa & prosedur IDRG berhasil diimpor ke INACBG.',
-                    icon: 'success',
-                    timer: 1800,
-                    showConfirmButton: false
+                    title: 'Import Selesai dengan Peringatan',
+                    html: `<p class="mb-2 text-sm">Terdapat kode yang tidak valid di INACBG:</p>
+                       <ul class="text-left text-xs text-red-600 list-disc pl-5 space-y-1">
+                           ${invalidCodes.map(msg => `<li>${msg}</li>`).join('')}
+                       </ul>`,
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
                 });
             } else {
                 Swal.fire({
-                    title: 'Gagal Import Coding',
-                    text: res?.data?.metadata?.message || 'Tidak dapat mengimpor coding IDRG.',
-                    icon: 'warning'
+                    title: 'Berhasil',
+                    text: 'Data iDRG berhasil diimport ke INACBG',
+                    icon: 'success',
+                    timer: 1500,
+                    showConfirmButton: false
                 });
             }
         } catch (err) {
-            console.error('Error import coding:', err);
+            Swal.fire({
+                title: 'Gagal Import',
+                text: err.message,
+                icon: 'error',
+                confirmButtonText: 'OK'
+            });
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
         }
     });
 
@@ -358,6 +614,87 @@ async function inputInacbg() {
     });
 }
 
+async function get_inacbg_diagnosa_set(no_sep) {
+    let res = await fetch(API_URL + '/api/inacbg/ws', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({
+            "metadata": { "method": "inacbg_diagnosa_get" },
+            "data": { "nomor_sep": no_sep }
+        })
+    });
+
+    const response = await res.json();
+    const rawData = response?.data?.data || response?.data;
+    const $select_diagnosa_inacbg = $('#incabg_diagnosa_set');
+
+    $select_diagnosa_inacbg.empty();
+
+    if (rawData && Array.isArray(rawData.expanded) && rawData.expanded.length > 0) {
+        const sortedData = [...rawData.expanded].sort((a, b) => Number(a.no) - Number(b.no));
+
+        sortedData.forEach(item => {
+            const displayText = `${item.display} (${item.code})`;
+            const opt = new Option(displayText, item.code, true, true);
+            // Simpan validcode dan pesan error (jika ada dari metadata)
+            $(opt).attr('data-validcode', item.validcode ?? "1");
+            if (item.metadata?.message && String(item.validcode) === "0") {
+                $(opt).attr('data-error-msg', item.metadata.message);
+            }
+            $select_diagnosa_inacbg.append(opt);
+        });
+    }
+
+    $select_diagnosa_inacbg.trigger('change');
+}
+
+async function get_inacbg_procedure_set(no_sep) {
+    let res = await fetch(API_URL + '/api/inacbg/ws', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+        },
+        body: JSON.stringify({
+            "metadata": { "method": "inacbg_procedure_get" },
+            "data": { "nomor_sep": no_sep }
+        })
+    });
+
+    const response = await res.json();
+    // Jaga-jaga perbedaan nesting wrapper API (response.data.data atau response.data)
+    const rawData = response?.data?.data || response?.data;
+    // Perhatikan ejaan ID selector sesuai kode Select2 Anda: #incabg_procedure_set
+    const $select_procedure_inacbg = $('#incabg_procedure_set');
+
+    // Bersihkan option lama agar tidak duplikat saat dipanggil ulang
+    $select_procedure_inacbg.empty();
+
+    if (rawData && Array.isArray(rawData.expanded) && rawData.expanded.length > 0) {
+        // Urutkan berdasarkan field "no" agar urutan Primary & Secondary akurat
+        const sortedData = [...rawData.expanded].sort((a, b) => Number(a.no) - Number(b.no));
+
+        sortedData.forEach(item => {
+            const displayText = `${item.display} (${item.code})`;
+            const opt = new Option(displayText, item.code, true, true);
+
+            // Simpan validcode & pesan error (jika ada dari metadata)
+            $(opt).attr('data-validcode', item.validcode ?? "1");
+            if (item.metadata?.message && String(item.validcode) === "0") {
+                $(opt).attr('data-error-msg', item.metadata.message);
+            }
+
+            $select_procedure_inacbg.append(opt);
+        });
+    }
+
+    // Trigger 'change' sekali saja di luar loop agar .on('change') Select2
+    // otomatis mengisi procedureINACBG & merender #incabg_procedure_tags
+    $select_procedure_inacbg.trigger('change');
+}
 async function inacbg_diagnosa_set(params) {
     const selectEl = $('#incabg_diagnosa_set');
     for (const code of params) {
@@ -1076,7 +1413,7 @@ function renderInacbg(responseInacbg, no_sep, metaInfo = {}) {
             const response = await res.json();
 
             if (response?.data?.metadata?.code === 200 && response?.data?.data) {
-                downloadPdfFromBase64(response.data.data, `Klaim_INACBG_${no_sep}.pdf`);
+                downloadPdfFromBase64(response.data.data, `${no_sep}.pdf`);
             } else {
                 alert(response?.data?.metadata?.message || 'Gagal mencetak klaim / data PDF kosong');
             }
@@ -1104,4 +1441,4 @@ function renderInacbg(responseInacbg, no_sep, metaInfo = {}) {
     return { updateWorkflowState };
 }
 
-export { inputInacbg, inacbg_diagnosa_set, inacbg_procedure_set, renderInacbg };
+export { inputInacbg, inacbg_diagnosa_set, inacbg_procedure_set, get_inacbg_diagnosa_set, get_inacbg_procedure_set, renderInacbg };
